@@ -26,8 +26,6 @@ services:
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0 # Delay for consumer rebalances
       KAFKA_DEFAULT_REPLICATION_FACTOR: 3 # Replication factor for topics (fault tolerance)
       KAFKA_MIN_INSYNC_REPLICAS: 2 # Min # of brokers that need to ack a write for it to be committed (Durability + Write Availability)
-    volumes:
-      - ./kafka1/data:/var/lib/kafka/data
     networks:
       - kafka-net
       
@@ -53,8 +51,6 @@ services:
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
       KAFKA_DEFAULT_REPLICATION_FACTOR: 3
       KAFKA_MIN_INSYNC_REPLICAS: 2
-    volumes:
-      - ./kafka2/data:/var/lib/kafka/data
     networks:
       - kafka-net
 
@@ -80,8 +76,6 @@ services:
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
       KAFKA_DEFAULT_REPLICATION_FACTOR: 3
       KAFKA_MIN_INSYNC_REPLICAS: 2
-    volumes:
-      - ./kafka3/data:/var/lib/kafka/data
     networks:
       - kafka-net
   
