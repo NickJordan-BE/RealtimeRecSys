@@ -5,6 +5,14 @@ start-dev-cluster:
 stop-dev-cluster:
     kind delete cluster --name realtime-recsys-dev
 
+bootstrap-kafka-dev-cluster:
+    chmod +x ./scripts/kafka/k8s-kafka-bootstrap.sh
+    ./scripts/kafka/k8s-kafka-bootstrap.sh 
+
+init-dev-cluster:
+    just start-dev-cluster
+    just bootstrap-kafka-dev-cluster
+
 start-compose-kafka-cluster:
     docker compose --file kafka/docker-compose.yaml up
 

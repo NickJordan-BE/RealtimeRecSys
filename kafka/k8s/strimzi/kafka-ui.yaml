@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kafka-ui
+  labels:
+    app: kafka-ui
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kafka-ui
+  template:
+    metadata:
+      labels:
+        app: kafka-ui
+    spec:
+      containers:
+      - name: kafka-ui
+        image: provectuslabs/kafka-ui:latest
+        ports:
+        - containerPort: 8080
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "100m"
+          limits:
+            memory: "1024Mi"
+            cpu: "1000m"
+        env:
+        - name: KAFKA_CLUSTERS_0_NAME
+          value: "realtime-recsys"
+        - name: KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS
+          value: "realtime-recsys-dev-broker-0.realtime-recsys-kafka-brokers.kafka.svc.cluster.local:9092,realtime-recsys-dev-broker-1.realtime-recsys-kafka-brokers.kafka.svc.cluster.local:9092"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kafka-ui-service
+spec:
+  type: ClusterIP
+  ports:
+  - port: 80
+    targetPort: 8080
+  selector:
+    app: kafka-ui
