@@ -12,8 +12,8 @@ stop-compose-kafka-cluster:
     docker compose --file kafka/docker-compose.yaml down 
 
 init-compose-kafka-topics:
-    chmod +x ./scripts/init-kafka-topics.sh
-    ./scripts/init-kafka-topics.sh
+    chmod +x ./scripts/kafka/init-kafka-topics.sh
+    ./scripts/kafka/init-kafka-topics.sh
 
 uuidgen:
     uuidgen | tr '[:upper:]' '[:lower:]'
