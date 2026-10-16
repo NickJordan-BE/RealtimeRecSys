@@ -30,7 +30,7 @@ spec:
         - name: KAFKA_CLUSTERS_0_NAME
           value: "realtime-recsys"
         - name: KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS
-          value: "realtime-recsys-dev-broker-0.realtime-recsys-kafka-brokers.kafka.svc.cluster.local:9092,realtime-recsys-dev-broker-1.realtime-recsys-kafka-brokers.kafka.svc.cluster.local:9092"
+          value: "realtime-recsys-dev-broker-0.realtime-recsys-dev-kafka-brokers.kafka.svc.cluster.local:9092,realtime-recsys-dev-broker-1.realtime-recsys-dev-kafka-brokers.kafka.svc.cluster.local:9092"
 ---
 apiVersion: v1
 kind: Service
