@@ -93,3 +93,4 @@ services:
         - kafka3
       networks:
         - kafka-net
+
